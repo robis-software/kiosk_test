@@ -1,0 +1,64 @@
+<div #body class="relative overflow-x-auto p-10 top-5">
+  <div class="flex justify-end m-3">
+    <button type="button" class="export" (click)="exportTable()">Export to XLS</button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center p-10">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto"></div>
+    <p class="mt-4 text-gray-600">Loading data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="text-center p-10 bg-red-50 border border-red-200 rounded">
+    <p class="text-red-600 mb-4">{{ error }}</p>
+    <button 
+      (click)="retry()" 
+      class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded textCol"
+    >
+      Retry
+    </button>
+  </div>
+
+  <!-- Data Table -->
+  <div *ngIf="!loading && !error">
+    <p-table 
+      class="" 
+      paginatorDropdownAppendTo="body" 
+      [value]="data" 
+      #table 
+      [paginator]="true" 
+      [rows]="10" 
+      [rowsPerPageOptions]="[10, 20, 50]" 
+      [exportFilename]="'table_data'"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="background-color: #da2020; color: #fff">SI.No</th>
+          <th style="background-color: #da2020; color: #fff">Pick At (Mixer)</th>
+          <th style="background-color: #da2020; color: #fff">Rack Position</th>
+          <th style="background-color: #da2020; color: #fff">Return To (Mixer)</th>
+          <th style="background-color: #da2020; color: #fff">Cycle Time (Sec)</th>
+          <th style="background-color: #da2020; color: #fff">Created At</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{ row.SINo }}</td>
+          <td>{{ row.srcMixer }}</td>
+          <td>{{ row.location }}</td>
+          <td>{{ row.returnMixer }}</td>
+          <td>{{ row.t1 + row.t2 }}</td>
+          <td>{{ row.createdAt }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage" *ngIf="data.length === 0 && !loading">
+        <tr>
+          <td colspan="5" class="text-center p-4 text-gray-500">
+            No data available
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

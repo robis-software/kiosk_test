@@ -1,0 +1,18 @@
+<div
+  class="grid-container"
+  [ngStyle]="{ 'grid-template-columns': 'repeat(' + columns + ', 1fr)' }"
+>
+  <div
+    *ngFor="let cell of cellList; let i = index"
+    class="cell"
+    [ngClass]="getCellColor(i)"
+    [ngStyle]="{
+      width: cellWidth,
+      height: cellHeight,
+      lineHeight: cellHeight
+    }"
+    (click)="onCellClick(i)"
+  >
+    {{ cell }}
+  </div>
+</div>

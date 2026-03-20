@@ -1,0 +1,987 @@
+<div
+  class="flex w-full gap-2.5 px-2 h-full relative flex-row-reverse container1"
+  style="width: 100%"
+>
+  <!-- logout button -->
+  <!-- <button
+    class="group flex items-center justify-end w-11 h-11 bg-red-600 rounded-full cursor-pointer relative overflow-hidden transition-all duration-200 shadow-lg hover:w-32 hover:rounded-lg active:w-32 active:rounded-lg active:translate-x-1 active:translate-y-0"
+    style="position: absolute; top: 60px; right: 50px; z-index: 100"
+    (click)="confirmDelete()"
+  >
+    <div
+      class="flex items-center justify-center w-full transition-all duration-300 group-hover:justify-start group-hover:px-3 group-active:justify-start group-active:px-3"
+    >
+      <svg class="w-4 h-4" viewBox="0 0 512 512" fill="white">
+        <path
+          d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"
+        ></path>
+      </svg>
+    </div>
+    <div
+      class="absolute right-5 transform translate-x-full opacity-0 text-white text-lg font-semibold transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-active:translate-x-0 group-active:opacity-100"
+    >
+      Logout
+    </div>
+  </button> -->
+  <!-- end logout -->
+
+  <!--home page-->
+  <div
+    class="flex flex-wrap w-full h-full justify-around items-center gap-10 px-4"
+  >
+    <!-- Left side: Counter Balance Stacker -->
+    <div class="flex flex-col items-center justify-center text-center">
+      <div class="text-[24px] font-bold text-[#da2020] mb-4">
+        Counter Balance Stacker
+      </div>
+      <img
+        src="../assets/image.png"
+        class="w-[250px] md:w-[300px]"
+        draggable="false"
+      />
+      <div class="locationn">
+        <button id="bottone3" (click)="onPause(false)">
+          <!-- <i class="fas fa-pause icon mr-1.5"></i> -->
+          <strong>Pause</strong>
+        </button>
+        <button id="bottone3" (click)="onPause(true)">
+          <!-- <i class="fas fa-play icon mr-1.5"></i> -->
+          <strong>Resume</strong>
+        </button>
+      </div>
+      <div>
+        <button id="bottone1" (click)="openCallbackModal()">
+          <strong>Localize Robot</strong>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right side: Pick/Drop container -->
+    <!-- <h2>Pick h2 and drop h5 In Progress</h2> -->
+    <div class="location-button">
+      <!-- <div class="flex flex-col items-center justify-center text-center">
+        <div class="font-sans text-base my-2.5">
+            <div class="auto-refresh-container">
+              <div class="auto-refresh-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                </svg>
+              </div>
+            </div>
+            <span class="font-bold text-slate-700">Pick</span> 
+            <span class="font-bold text-slate-700"> </span> 
+            <span class="font-bold text-red-500 px-0.5 mr-1">{{statusMessage.fromLocation}}</span> 
+            <span class="font-bold text-slate-700"> and Drop</span> 
+            <span class="font-bold text-slate-700"> </span> 
+            <span class="font-bold text-red-500 px-0.5">{{statusMessage.toLocation}}</span> 
+            <span class="inline-block bg-green-600 text-white px-2 py-0.5 rounded font-bold ml-5">
+              {{statusMessage.progress}}
+            </span>
+            <marquee class="text-[#da2020] font-bold mb-1.5">Next: Pick from 10 and Drop to C9</marquee>
+        </div> 
+        <div class="font-sans text-base my-2.5">
+            <div class="auto-refresh-container">
+              <div class="auto-refresh-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                </svg>
+              </div>
+            </div>
+            <span class="font-bold text-slate-700 mr-2">Next:</span>
+            <span class="font-bold text-slate-700">Pick</span> 
+            <span class="font-bold text-slate-700"> </span> 
+            <span class="font-bold text-red-500 px-0.5 mr-1">{{nextMessage.fromLocation}}</span> 
+            <span class="font-bold text-slate-700"> and Drop</span> 
+            <span class="font-bold text-slate-700"> </span> 
+            <span class="font-bold text-red-500 px-0.5">{{nextMessage.toLocation}}</span> 
+            <span class="inline-block bg-yellow-400 text-white px-2 py-0.5 rounded font-bold ml-5">
+              {{nextMessage.progress}}
+            </span>
+            <marquee class="text-[#da2020] font-bold mb-1.5">Next: Pick from 10 and Drop to C9</marquee>
+        </div>  
+      </div>   -->
+      <img
+        src="assets/path.svg"
+        alt="tracking image"
+        class="path"
+        draggable="false"
+      />
+      <div class="locationn">
+        <button id="bottone2" (click)="openCombinedModal()">
+          <strong>Pick/Drop </strong>
+        </button>
+        <button id="bottone2" (click)="openEmptySkid()">
+          <strong> Empty Skid/NCMR </strong>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-----Pick/Drop Task Modal-->
+<nz-modal
+  [(nzVisible)]="showPickDropModal"
+  (nzOnCancel)="closeCombinedModal()"
+  [nzClosable]="true"
+  [nzMask]="true"
+  [nzMaskClosable]="false"
+  [nzFooter]="null"
+  nzWidth="1200px"
+  class="custom-modal"
+>
+  <ng-container *nzModalContent>
+    <div *ngIf="!onStart">
+      <nz-tabset
+        [(nzSelectedIndex)]="activeTab"
+        (nzSelectedIndexChange)="onTabChange($event)"
+        [nzAnimated]="false"
+        nzType="card"
+      >
+        <!-- PICK TAB -->
+        <nz-tab nzTitle="Pick">
+          <div
+            class="w-full h-[60vh] flex flex-col items-center justify-center p-6 max-h-[15rem]"
+          >
+            <div>
+              <span class="text-[19px] font-bold text-[#da2020]">{{
+                this.mixer
+              }}</span>
+            </div>
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+              [formGroup]="Pickform"
+            >
+              <label class="text-[15px]">Enter Mixer :</label>
+              <nz-select
+                formControlName="mixer"
+                nzPlaceHolder="Select Mixer"
+                nzAllowClear
+                class="min-w-[3rem] w-[150px]"
+                (keydown.enter)="OnSendPickData()"
+              >
+                <nz-option
+                  *ngFor="let option of mixerOptions"
+                  [nzValue]="option"
+                  [nzLabel]="option"
+                ></nz-option>
+              </nz-select>
+            </div>
+            <!-- <table class="table-auto border-collapse border border-gray-300 w-full mt-2 select-none">
+              <tbody>
+                <tr *ngFor="let row of numberRows">
+                  <td
+                    *ngFor="let item of row"
+                    (click)="onNumberClick(item)"
+                    class="border border-gray-300 px-2 py-1 text-center text-[15px]"
+                    [ngClass]="{
+                      'bg-yellow-500 text-white cursor-pointer': isPickSelected(item),
+                      'bg-green-700 text-white cursor-not-allowed': item.status,
+                      'bg-white text-black cursor-pointer': !item.status && !isPickSelected(item)
+                    }"
+                  >
+                    {{ item.value }}
+                  </td>
+                </tr>
+              </tbody>
+            </table> -->
+          </div>
+          <div class="w-full flex items-center justify-around">
+            <r-buttons
+              BtnType="addform"
+              [BtnDisabled]="this.Pickform.invalid"
+              [class.opacity-50]="this.Pickform.invalid"
+              [TypeDialog]="'NEXT'"
+              (click)="OnSendPickData()"
+            ></r-buttons>
+          </div>
+        </nz-tab>
+
+        <!-- DROP TAB -->
+        <nz-tab
+          nzTitle="Drop"
+          (nzClick)="OpenDropModal()"
+          *ngIf="!this.callBack"
+        >
+          <div
+            class="w-full h-[60vh] flex flex-col items-center justify-center p-6 drop_container"
+          >
+            <!-- <app-loader *ngIf="FilledLocLoad"></app-loader> -->
+
+            <div>
+              <span class="text-[18px] font-bold text-red-600"
+                >Drop Location</span
+              >
+            </div>
+            <div class="text_button">
+              <div
+                class="flex items-center justify-center w-full gap-5 mt-1.5 selector"
+              >
+                <div class="flex items-center gap-1">
+                  <div class="w-3 h-3 bg-green-700 rounded-sm"></div>
+                  <span class="text-[13.5px]">Filled</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <div class="w-3 h-3 bg-yellow-500 rounded-sm"></div>
+                  <span class="text-[13.5px]">In Progress</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <div class="w-3 h-3 bg-pink-300 rounded-sm"></div>
+                  <span class="text-[13.5px]">Selected</span>
+                </div>
+              </div>
+              <div>
+                <form
+                  [formGroup]="RemoveFilledForm"
+                  class="flex items-center justify-center w-full gap-1"
+                >
+                  <div class="toggle-switch">
+                    <input
+                      class="toggle-input"
+                      id="toggle"
+                      type="checkbox"
+                      formControlName="value"
+                      (change)="passValidate()"
+                    />
+                    <label class="toggle-label" for="toggle"></label>
+                  </div>
+                  <span class="">{{ onSwitchChanges() }}</span>
+                </form>
+              </div>
+            </div>
+            <!--Password Confirmation popup-->
+            <nz-modal
+              [(nzVisible)]="validation"
+              [nzClosable]="false"
+              [nzMask]="true"
+              [nzClosable]="true"
+              [nzFooter]="dialogfooter3"
+              nzWidth="750px"
+              (nzOnCancel)="resetPopup()"
+            >
+              <ng-container *nzModalContent>
+                <div class="flex align-middle justify-center p-7">
+                  <p class="text-xl font-semibold text-red-600">
+                    Enter Password to Edit the Filled Location
+                  </p>
+                </div>
+                <form
+                  [formGroup]="passwordForm"
+                  class="flex flex-col items-center"
+                >
+                  <div class="flex items-center gap-8 pr-5">
+                    <nz-form-label
+                      [nzSm]="6"
+                      [nzXs]="24"
+                      nzRequired
+                      nzFor="password"
+                      >Password</nz-form-label
+                    >
+                    <nz-input-group nzPrefixIcon="lock" class="width-5vw">
+                      <input
+                        [type]="showPassword ? 'text' : 'password'"
+                        nz-input
+                        type="password"
+                        placeholder="Password"
+                        formControlName="password"
+                        (keydown.enter)="submitPassword()"
+                        autocomplete="current-password"
+                        #passwordInput
+                      />
+                      <button
+                        type="button"
+                        (click)="showPassword = !showPassword"
+                        class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600"
+                        tabindex="-1"
+                      >
+                        <i
+                          [ngClass]="
+                            showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'
+                          "
+                        ></i>
+                      </button>
+                    </nz-input-group>
+                  </div>
+                  <!-- Empty password -->
+                  <div
+                    class="mt-2 text-red-500"
+                    *ngIf="
+                      passwordForm.get('password')?.hasError('required') &&
+                      passwordForm.get('password')?.touched
+                    "
+                  >
+                    Password is required
+                  </div>
+                  <!-- Wrong password (static or backend) -->
+                  <div class="mt-2 text-red-500" *ngIf="wrongPassword">
+                    Incorrect password
+                  </div>
+                </form>
+              </ng-container>
+            </nz-modal>
+            <div
+              #modalContentWrapper
+              class="relative w-full h-full overflow-visible z-[1050]"
+            >
+              <!-- <p-overlayPanel #opPanel [dismissable]="true" [showCloseIcon]="true" [appendTo]="modalContentWrapper">
+                  <div class="text-sm button-col">
+                    <button class="bg-red-500 px-3 py-1 rounded textss" (click)="onCancel()">Cancel the Task</button>
+                    <button class="bg-blue-500 px-3 py-1 rounded textss" (click)="onPause(false)">Pause the Task</button>
+                    <button class="bg-yellow-500 px-3 py-1 rounded textss" (click)="onPause(true)">Resume the Task</button>
+                  </div>
+                </p-overlayPanel> -->
+              <table
+                class="table-auto border-collapse border border-gray-300 w-full mt-2 select-none"
+              >
+                <tbody id="op">
+                  <tr *ngFor="let row of getLocationRows()">
+                    @if(!this.RemoveFilledForm.get('value')?.value){
+                    <td
+                      *ngFor="let loc of row"
+                      (click)="OnSelectLocation(loc, $event)"
+                      class="border border-gray-300 px-2 py-1 text-center text-[15px] cursor-pointer"
+                      [ngClass]="{
+                              'bg-yellow-500 text-black ' : loc.status === false,
+                              'bg-pink-300 text-white': isSelected(loc),
+                              'bg-green-700 text-black cursor-not-allowed': loc.status,
+                              'bg-white text-black cursor-pointer': (loc.status === null && !isSelected(loc) && !OnSelectFilledLocation(loc)) ,
+                            }"
+                    >
+                      {{ loc.name }}
+                    </td>
+                    } @else {
+                    <td
+                      *ngFor="let loc of row"
+                      (click)="OnSelectLocation(loc, $event)"
+                      class="border border-gray-300 px-2 py-1 text-center text-[15px]"
+                      [ngClass]="{
+                        'bg-blue-500 text-white cursor-pointer':
+                          isFilledSelected(loc),
+                        'bg-green-700 text-black  cursor-pointer':
+                          loc.status && !isFilledSelected(loc),
+                        'bg-white text-slate-300 cursor-not-allowed':
+                          !loc.status
+                      }"
+                    >
+                      {{ loc.name }}
+                    </td>
+                    <!-- 'bg-green-700 text-white cursor-pointer': !isFilledSelected(loc) && OnSelectFilledLocation(loc), -->
+                    }
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-around drop_button mt-2">
+            <div class="nxt_btn">
+              <r-buttons
+                *ngIf="!this.button && this.nextbtn"
+                BtnType="addform"
+                [TypeDialog]="'BACK'"
+                (click)="return()"
+              ></r-buttons>
+              <r-buttons
+                *ngIf="!this.button"
+                BtnType="addform"
+                [BtnDisabled]="this.Dropform.invalid"
+                [class.opacity-50]="this.Dropform.invalid"
+                [TypeDialog]="'NEXT'"
+                (click)="Onsend()"
+              ></r-buttons>
+            </div>
+            <r-buttons
+              *ngIf="this.button"
+              BtnType="addform"
+              [BtnDisabled]="this.Dropform.invalid"
+              [class.opacity-50]="this.Dropform.invalid"
+              [TypeDialog]="'REMOVE'"
+              (click)="confirmRemove()"
+            ></r-buttons>
+          </div>
+        </nz-tab>
+
+        <!--HOME LOCATION TAB-->
+        <nz-tab nzTitle="Home" [nzDisabled]="!dropEnabled">
+          <div
+            class="w-full h-[60vh] flex flex-col items-center justify-center p-6 max-h-[15rem]"
+          >
+            <div>
+              <span class="text-[19px] font-bold text-[#da2020]"
+                >Home Location</span
+              >
+            </div>
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+              [formGroup]="Homeform"
+            >
+              <label class="text-[15px]">Enter Mixer :</label>
+              <nz-select
+                formControlName="home"
+                nzPlaceHolder="Select Mixer"
+                nzAllowClear
+                class="min-w-[3rem] w-[150px]"
+              >
+                <nz-option
+                  *ngFor="let option of homeOptions"
+                  [nzValue]="option"
+                  [nzLabel]="option"
+                ></nz-option>
+              </nz-select>
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-around">
+            <r-buttons
+              BtnType="addform"
+              [BtnDisabled]="this.Homeform.invalid"
+              [class.opacity-50]="this.Homeform.invalid"
+              [TypeDialog]="'SUBMIT'"
+              (click)="confirmSend()"
+            ></r-buttons>
+          </div>
+        </nz-tab>
+      </nz-tabset>
+    </div>
+    <!-- <div *ngIf="onStart" class="w-full h-[60vh] flex flex-col items-center justify-center p-6 max-h-[15rem]">
+      <div>
+        <span class="text-[19px] font-bold text-[#da2020] mt-5">Click Start to Initialize robot</span>
+      </div>
+      <div class="mt-15">
+        <input id="checkbox" type="checkbox" (click)="isStart()">
+        <label class="switch" for="checkbox">
+            <svg viewBox="0 0 24 24" class="svg">
+                <path d="M12 3c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1s1-.45 1-1V4c0-.55-.45-1-1-1zm5.14 2.86c-.39.39-.38 1-.01 1.39 1.13 1.2 1.83 2.8 1.87 4.57.09 3.83-3.08 7.13-6.91 7.17A6.981 6.981 0 0 1 5 12c0-1.84.71-3.51 1.87-4.76.37-.39.37-1-.01-1.38-.4-.4-1.05-.39-1.43.02A8.904 8.904 0 0 0 3 12c0 5.04 4.13 9 9 9s9-3.96 9-9c0-2.37-1.01-4.51-2.62-6.14-.38-.41-1.04-.42-1.44-.02z"/>
+            </svg>
+            <span class="switch-label">Start</span>
+        </label>
+      </div>
+    </div> -->
+  </ng-container>
+</nz-modal>
+
+<ng-template #dialogfooter3>
+  <div class="w-full flex items-center justify-around">
+    <r-buttons
+      BtnType="addform"
+      [TypeDialog]="'SUBMIT'"
+      [BtnDisabled]="passwordForm.invalid || passwordForm.pristine"
+      (click)="submitPassword()"
+    ></r-buttons>
+  </div>
+</ng-template>
+
+<!------Localization Modal------>
+<nz-modal
+  [(nzVisible)]="isShowLocalization"
+  (nzOnCancel)="closeCombinedModal()"
+  [nzClosable]="true"
+  [nzMask]="true"
+  [nzMaskClosable]="false"
+  [nzFooter]="null"
+  nzWidth="700px"
+>
+  <ng-container *nzModalContent>
+    <div *ngIf="!onStart">
+      <nz-tabset
+        [(nzSelectedIndex)]="activeTab"
+        (nzSelectedIndexChange)="onTabChange($event)"
+        [nzAnimated]="false"
+        nzType="card"
+      >
+        <!-- PICK TAB -->
+        <nz-tab nzTitle="Localization">
+          <div
+            class="w-full h-[60vh] flex flex-col items-center justify-center p-6 max-h-[15rem]"
+          >
+            <div>
+              <span class="text-[19px] font-bold text-[#da2020]"
+                >Localization</span
+              >
+            </div>
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+              [formGroup]="Pickform"
+            >
+              <label class="text-[15px]">Enter Mixer :</label>
+              <nz-select
+                formControlName="mixer"
+                nzPlaceHolder="Select Mixer"
+                nzAllowClear
+                class="min-w-[3rem] w-[150px]"
+                (keydown.enter)="OnSendPickData()"
+              >
+                <nz-option
+                  *ngFor="let option of mixerOptions"
+                  [nzValue]="option"
+                  [nzLabel]="option"
+                ></nz-option>
+              </nz-select>
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-around">
+            <r-buttons
+              BtnType="addform"
+              [BtnDisabled]="this.Pickform.invalid"
+              [class.opacity-50]="this.Pickform.invalid"
+              [TypeDialog]="'LOCALIZE'"
+              (click)="confirmLocalizeSend()"
+            ></r-buttons>
+            <r-buttons
+              BtnType="addform"
+              [TypeDialog]="'EXTRACT'"
+              (click)="onExtract()"
+            ></r-buttons>
+          </div>
+        </nz-tab>
+
+        <!--HOME LOCATION TAB-->
+        <nz-tab nzTitle="Home">
+          <div
+            class="w-full h-[60vh] flex flex-col items-center justify-center p-6 max-h-[15rem]"
+          >
+            <div>
+              <span class="text-[19px] font-bold text-[#da2020]"
+                >Home Location</span
+              >
+            </div>
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+              [formGroup]="Homeform"
+            >
+              <label class="text-[15px]">Enter Mixer :</label>
+              <nz-select
+                formControlName="home"
+                nzPlaceHolder="Select Mixer"
+                nzAllowClear
+                class="min-w-[3rem] w-[150px]"
+              >
+                <nz-option
+                  *ngFor="let option of mixerOptions"
+                  [nzValue]="option"
+                  [nzLabel]="option"
+                ></nz-option>
+              </nz-select>
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-around">
+            <r-buttons
+              BtnType="addform"
+              [BtnDisabled]="this.Homeform.invalid"
+              [class.opacity-50]="this.Homeform.invalid"
+              [TypeDialog]="'SUBMIT'"
+              (click)="confirmHomeSend()"
+            ></r-buttons>
+          </div>
+        </nz-tab>
+      </nz-tabset>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!-------Cancel, Pause, Resume Modal----->
+<nz-modal
+  [(nzVisible)]="dropdownOptions"
+  (nzOnCancel)="closeSelection()"
+  [nzClosable]="true"
+  [nzMask]="true"
+  [nzMaskClosable]="false"
+  [nzFooter]="null"
+  nzWidth="300px"
+>
+  <ng-container *nzModalContent>
+    <div *ngIf="!onStart" class="options">
+      <button
+        class="bg-red-500 px-3 py-1 rounded textss w-[100px]"
+        (click)="onCancel()"
+      >
+        Cancel
+      </button>
+      <button
+        class="bg-blue-500 px-3 py-1 rounded textss w-[100px]"
+        (click)="onPause(false)"
+      >
+        Pause
+      </button>
+      <button
+        class="bg-yellow-500 px-3 py-1 rounded textss w-[100px]"
+        (click)="onPause(true)"
+      >
+        Resume
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!--------Empty skid------>
+<nz-modal
+  [(nzVisible)]="emptySkid"
+  (nzOnCancel)="closeOptions()"
+  [nzClosable]="true"
+  [nzMask]="true"
+  [nzMaskClosable]="false"
+  [nzFooter]="null"
+  nzWidth="700px"
+>
+  <ng-container *nzModalContent>
+    <div *ngIf="!onStart">
+      <nz-tabset
+        [(nzSelectedIndex)]="activeTab"
+        (nzSelectedIndexChange)="onTabChange($event)"
+        [nzAnimated]="false"
+        nzType="card"
+      >
+        <!-- PICK TAB -->
+        <nz-tab nzTitle="Pick">
+          <div
+            class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+            *ngIf="this.emptyLoc == false"
+          >
+            <div>
+              <span class="text-[19px] font-bold text-[#da2020]"
+                >Pick Location</span
+              >
+            </div>
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+              [formGroup]="Pickform"
+            >
+              <label class="text-[15px]">Enter Mixer :</label>
+              <nz-select
+                formControlName="mixer"
+                nzPlaceHolder="Select Mixer"
+                nzAllowClear
+                class="min-w-[3rem] w-[150px]"
+                (keydown.enter)="OnSendPickData()"
+              >
+                <nz-option
+                  *ngFor="let option of mixerOptions"
+                  [nzValue]="option"
+                  [nzLabel]="option"
+                ></nz-option>
+              </nz-select>
+            </div>
+          </div>
+          <div
+            class="w-full flex items-center justify-around mt-8"
+            *ngIf="!this.emptyLoc"
+          >
+            <r-buttons
+              BtnType="addform"
+              [BtnDisabled]="this.Pickform.invalid"
+              [class.opacity-50]="this.Pickform.invalid"
+              [TypeDialog]="'NEXT'"
+              (click)="OnSendPickData()"
+            ></r-buttons>
+          </div>
+          <div *ngIf="this.emptyLoc">
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+            >
+              <div>
+                <span class="text-[19px] font-bold text-[#da2020]"
+                  >Pick Location</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+                [formGroup]="Pickform"
+              >
+                <label class="text-[15px]">Enter Mixer :</label>
+                <nz-select
+                  formControlName="mixer"
+                  nzPlaceHolder="Select Mixer"
+                  nzAllowClear
+                  class="min-w-[3rem] w-[150px]"
+                  (keydown.enter)="OnSendPickData()"
+                >
+                  <nz-option
+                    *ngFor="let option of skidOptions"
+                    [nzValue]="option"
+                    [nzLabel]="option"
+                  ></nz-option>
+                </nz-select>
+              </div>
+            </div>
+            <div class="w-full flex items-center justify-around mt-8">
+              <r-buttons
+                BtnType="addform"
+                [BtnDisabled]="this.Pickform.invalid"
+                [class.opacity-50]="this.Pickform.invalid"
+                [TypeDialog]="'NEXT'"
+                (click)="OnSendPickData()"
+              ></r-buttons>
+            </div>
+          </div>
+        </nz-tab>
+
+        <!--Drop LOCATION TAB-->
+        <nz-tab nzTitle="Drop">
+          <div class="pick-list">
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+            >
+              <div>
+                <span class="text-[19px] font-bold text-[#da2020]"
+                  >Drop Location</span
+                >
+              </div>
+              <div
+                class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+                [formGroup]="Dropform"
+              >
+                <div class="text_button">
+                  <div
+                    class="flex items-center justify-center w-full gap-5 mt-1.5 selector"
+                  >
+                    <div class="flex items-center gap-1">
+                      <div class="w-3 h-3 bg-green-700 rounded-sm"></div>
+                      <span class="text-[13.5px]">Filled</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <div class="w-3 h-3 bg-yellow-500 rounded-sm"></div>
+                      <span class="text-[13.5px]">In Progress</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <div class="w-3 h-3 bg-pink-300 rounded-sm"></div>
+                      <span class="text-[13.5px]">Selected</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <form
+                    [formGroup]="RemoveFilledForm"
+                    class="flex items-center justify-center w-full gap-1"
+                  >
+                    <div class="toggle-switch">
+                      <input
+                        class="toggle-input"
+                        id="toggle"
+                        type="checkbox"
+                        formControlName="value"
+                        (change)="passValidate()"
+                      />
+                      <label class="toggle-label" for="toggle"></label>
+                    </div>
+                    <span class="">{{ onToggleChange() }}</span>
+                  </form>
+                </div>
+                <nz-modal
+                  [(nzVisible)]="validation"
+                  [nzClosable]="false"
+                  [nzMask]="true"
+                  [nzClosable]="true"
+                  [nzFooter]="dialogfooter3"
+                  nzWidth="600px"
+                  (nzOnCancel)="resetPopup()"
+                >
+                  <ng-container *nzModalContent>
+                    <div class="flex align-middle justify-center p-7">
+                      <p class="text-xl font-semibold text-red-600">
+                        Enter Password to Edit the Filled Location
+                      </p>
+                    </div>
+                    <form
+                      [formGroup]="passwordForm"
+                      class="flex flex-col items-center"
+                    >
+                      <div class="flex items-center gap-8 pr-5">
+                        <nz-form-label
+                          [nzSm]="6"
+                          [nzXs]="24"
+                          nzRequired
+                          nzFor="password"
+                          >Password</nz-form-label
+                        >
+                        <nz-input-group nzPrefixIcon="lock" class="width-5vw">
+                          <input
+                            [type]="showPassword ? 'text' : 'password'"
+                            nz-input
+                            type="password"
+                            placeholder="Password"
+                            formControlName="password"
+                            (keydown.enter)="submitPassword()"
+                            autocomplete="current-password"
+                            #passwordInput
+                          />
+                          <button
+                            type="button"
+                            (click)="showPassword = !showPassword"
+                            class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600"
+                            tabindex="-1"
+                          >
+                            <i
+                              [ngClass]="
+                                showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'
+                              "
+                            ></i>
+                          </button>
+                        </nz-input-group>
+                      </div>
+                      <!-- Empty password -->
+                      <div
+                        class="mt-2 text-red-500"
+                        *ngIf="
+                          passwordForm.get('password')?.hasError('required') &&
+                          passwordForm.get('password')?.touched
+                        "
+                      >
+                        Password is required
+                      </div>
+                      <!-- Wrong password (static or backend) -->
+                      <div class="mt-2 text-red-500" *ngIf="wrongPassword">
+                        Incorrect password
+                      </div>
+                    </form>
+                  </ng-container>
+                </nz-modal>
+                <div
+                  class="flex items-center justify-center w-full gap-2 flex-col mb-4"
+                  [formGroup]="Dropform"
+                >
+                  <label class="text-[15px]"></label>
+                  <div class="grids">
+                    <div *ngIf="this.emptyLoc">
+                      <div class="mb-8">
+                        <label class="text-[15px] text-[#da2020]"
+                          >Empty-Skid Locations</label
+                        >
+                      </div>
+                      <app-reusable-grid
+                        #emptySkidGrid
+                        gridId="empty-skid"
+                        [totalCells]="2"
+                        [prefix]="'MIX'"
+                        [columns]="2"
+                        [cellWidth]="'50px'"
+                        [cellHeight]="'32px'"
+                        [externalResponse]="emptySkidLocationData"
+                        [isEditMode]="RemoveFilledForm.get('value')?.value"
+                        (selectionChanged)="handleSelectionChanged($event)"
+                        (inProgressCellClicked)="handleYellowCellClick($event)"
+                      ></app-reusable-grid>
+                    </div>
+                    <div *ngIf="this.ncmrLoc">
+                      <div class="mb-8 flex items-center justify-center w-full gap-2 flex-col mb-4">
+                        <label class="text-[15px] text-[#da2020]"
+                          >NCMR Locations</label
+                        >
+                      </div>
+                      <app-reusable-grid
+                        #ncmrGrid
+                        class = "grid-ncmr"
+                        gridId="ncmr"
+                        [totalCells]="6" 
+                        [prefix]="'G'"
+                        [customCells]="[25,26,27,28,29,30]"
+                        [cellWidth]="'50px'"S
+                        [cellHeight]="'32px'"
+                        [externalResponse]="ncmrLocationData"
+                        [isEditMode]="RemoveFilledForm.get('value')?.value"
+                        (selectionChanged)="handleSelectionChanged($event)"
+                        (inProgressCellClicked)="handleYellowCellClick($event)"
+                      ></app-reusable-grid>
+                      <!--28-33 grid-->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-around">
+            <r-buttons
+              BtnType="addform"
+              *ngIf="!this.button"
+              [BtnDisabled]="this.dropskid == null"
+              [class.opacity-50]="this.dropskid == null"
+              [TypeDialog]="'NEXT'"
+              (click)="Onsend()"
+            ></r-buttons>
+
+            <r-buttons
+              *ngIf="this.button"
+              [BtnDisabled]="this.dropskid == null"
+              [class.opacity-50]="this.dropskid == null"
+              BtnType="addform"
+              [TypeDialog]="'REMOVE'"
+              (click)="confirmSkidRemove()"
+            ></r-buttons>
+          </div>
+        </nz-tab>
+
+        <!----HOME LOCATION TAB--->
+        <nz-tab nzTitle="Home">
+          <div class="pick-list">
+            <div
+              class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+            >
+              <div>
+                <span class="text-[19px] font-bold text-[#da2020]"
+                  >Home Location</span
+                >
+              </div>
+
+              <div
+                class="flex items-center justify-center w-full gap-2 flex-col mt-5"
+                [formGroup]="Homeform"
+              >
+                <label class="text-[15px]">Enter Mixer :</label>
+                <nz-select
+                  formControlName="home"
+                  nzPlaceHolder="Select Mixer"
+                  nzAllowClear
+                  class="min-w-[3rem] w-[150px]"
+                >
+                  <nz-option
+                    *ngFor="let option of mixerOptions"
+                    [nzValue]="option"
+                    [nzLabel]="option"
+                  ></nz-option>
+                </nz-select>
+              </div>
+            </div>
+          </div>
+          <div class="w-full flex items-center justify-around mt-8">
+            <r-buttons
+              BtnType="addform" *ngIf="this.emptyLoc"
+              [BtnDisabled]="this.Homeform.invalid"
+              [class.opacity-50]="this.Homeform.invalid"
+              [TypeDialog]="'SUBMIT'"
+              (click)="confirmSendEmptySkid()"
+            ></r-buttons>
+            <r-buttons
+              BtnType="addform" *ngIf="this.ncmrLoc"
+              [BtnDisabled]="this.Homeform.invalid"
+              [class.opacity-50]="this.Homeform.invalid"
+              [TypeDialog]="'SUBMIT'"
+              (click)="confirmSendSkid()"
+            ></r-buttons>
+          </div>
+        </nz-tab>
+      </nz-tabset>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<nz-modal
+  [(nzVisible)]="skid"
+  (nzOnCancel)="closeCombinedModal()"
+  [nzClosable]="true"
+  [nzMask]="true"
+  [nzMaskClosable]="false"
+  [nzFooter]="null"
+  nzWidth="700px"
+>
+  <ng-container *nzModalContent>
+    <div class="mb-10 flex align-middle justify-center">
+      <span class="text-[19px] font-bold text-[#da2020] justify-center">
+        Select any of the options
+      </span>
+    </div>
+    <div class="flex flex-row gap-1 justify-center">
+      <button id="bottone2" (click)="openEmptyLoc()">
+        <strong>Empty Skid </strong>
+      </button>
+      <button id="bottone2" (click)="openNcmrLoc()">
+        <strong> NCMR </strong>
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>

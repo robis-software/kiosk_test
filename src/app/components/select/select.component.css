@@ -1,0 +1,8 @@
+div:focus-within label {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+:host ::ng-deep .ant-select-multiple.ant-select-allow-clear .ant-select-selector {
+  padding-right: 57px !important;
+}

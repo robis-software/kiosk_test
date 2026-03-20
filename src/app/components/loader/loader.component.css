@@ -1,0 +1,33 @@
+
+.loader {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 100%;
+	justify-content: center;
+	flex-direction: column;
+	gap: 0.7rem;
+}
+
+.icon {
+	height: 2.3rem;
+	width: 2.3rem;
+	animation: spin 1.2s linear infinite;
+	stroke: rgba(107, 114, 128, 1);
+}
+
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.tip{
+	font-size: 14.5px;
+  color: #808080;
+  font-weight: 600;
+  font-style: italic;
+	letter-spacing: 0.5px;
+	user-select: none;
+}

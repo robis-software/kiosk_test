@@ -1,0 +1,32 @@
+<!-- <nav class="bg-white w-full h-12 flex justify-between items-center shadow-md fixed top-0 px-11 overflow-hidden" style="z-index: 1000;">
+    <div>
+      <img src="../assets/logo/motherson_logo_hori_rgb_pos.jpg" he0ight="30px" width="130px" class="drag" draggable="false"/>
+    </div>
+    <div >
+      <app-pause-resume-toggle *ngIf="!isLoginPage"    [isResumed]="currentState"
+    (stateChanged)="onToggleChanged($event)"></app-pause-resume-toggle>
+    </div>
+</nav> -->
+
+<app-topbar></app-topbar>
+ 
+<!-- <section class="hero_section"> -->
+  <!-- <app-dashboard></app-dashboard> -->
+   <!-- <app-home-screen></app-home-screen> -->
+  <!-- <div class="flex-1/2 border border-[#BFCFE7] rounded-md">
+    <div class="text-center p-5 text-[19px] font-medium text-[#da2020]">Select Actions</div>
+    <div class="flex flex-col gap-8 items-center mt-2.5">
+      <ng-container *ngFor="let button of Buttons">
+        <button class="button-23" role="button" (click)="SendActions(button.value)">{{button.label}}</button>
+      </ng-container>
+    </div>
+  </div>
+  <div class="flex-1/2 ">
+    <div class="text-center p-5 text-[19px] font-medium text-[#da2020]">Counter Balance Stacker</div>
+    <div class="flex justify-center mt-5 select-none">
+      <img src="../assets/image.jpeg" width="400px" height="400px">
+    </div>
+  </div> -->
+<!-- </section> -->
+  
+<router-outlet></router-outlet>

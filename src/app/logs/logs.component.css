@@ -1,0 +1,12 @@
+.export{
+    display: flex;
+    padding: .5rem;
+    background: rgb(16, 111, 16);
+    color:#fff;
+    border-radius: 5px;
+    cursor:pointer;
+}
+
+.textCol{
+    color: #fff;
+}

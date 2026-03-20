@@ -1,0 +1,80 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 8em;
+  height: 2.6em;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: all 0.4s ease;
+  border-radius: 30px;
+}
+
+/* Background when paused (false) */
+.slider.paused {
+  background-color: #da2020; /* red */
+}
+
+/* Background when resumed (true) */
+.slider.resumed {
+  background-color: #4caf50; /* green */
+}
+
+.title {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-weight: 600;
+  transition: all 0.4s ease;
+}
+
+.title.right {
+  right: 12px;
+}
+
+.title.left {
+  left: 12px;
+}
+
+.ball {
+  background-color: #fff;
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ball.right {
+  left: calc(100% - 40px);
+}
+
+.icon {
+  color: #313033;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

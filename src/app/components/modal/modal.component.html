@@ -1,0 +1,16 @@
+<div class="modal-overlay" *ngIf="visible" (click)="closeModal()"></div>
+
+<div
+  class="modal-container"
+  *ngIf="visible"
+  [ngStyle]="{ width: modalWidth + 'px', height: modalHeight + 'px' }"
+  (click)="$event.stopPropagation()"
+>
+  <button class="close-btn" *ngIf="closable" (click)="closeModal()">&times;</button>
+
+  <div class="modal-content">
+    <ng-content></ng-content>
+  </div>
+
+  <div class="resize-handle" (mousedown)="startResize($event)"></div>
+</div>

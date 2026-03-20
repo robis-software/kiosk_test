@@ -1,0 +1,29 @@
+
+<div class="container">
+  <label class="switch">
+    <input type="checkbox" [(ngModel)]="isResumed" (change)="toggleState()" />
+    <span class="slider" [ngClass]="{ 'paused': !isResumed, 'resumed': isResumed }">
+      <span class="title" [ngClass]="{ 'left': isResumed, 'right': !isResumed }">
+        {{ isResumed ? 'Resume' : 'Pause' }}
+      </span>
+      <span class="ball" [class.right]="isResumed">
+        <span class="icon">
+          <ng-container *ngIf="isResumed; else pauseIcon">
+            <!-- ▶️ Resume (Play) -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 18V6l8 6-8 6Z" />
+            </svg>
+          </ng-container>
+          <ng-template #pauseIcon>
+            <!-- ⏸ Pause -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M6 4h4v16H6zM14 4h4v16h-4z" />
+            </svg>
+          </ng-template>
+        </span>
+      </span>
+    </span>
+  </label>
+</div>

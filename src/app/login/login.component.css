@@ -1,0 +1,206 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.login-container {
+  display: flex;
+  gap: 25px;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  padding: 20px;
+}
+
+/* LEFT SIDE */
+.login-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 50%;
+  position: relative;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  z-index: 0;
+}
+
+.image-wrapper::after {
+    content: "";
+    position: absolute;
+    bottom: -45px;
+    left: -73px;
+    width: 109%;
+    height: 100%;
+    background: radial-gradient(ellipse at bottom left, rgba(0, 0, 0, 0.15), transparent);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+
+.image-wrapper .blob {
+  width: 100%;
+  height: auto;
+  display: block;
+  right: 2rem;
+  top: 2rem;
+  position: relative;
+}
+
+.image-wrapper .robot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  max-width: 90%;
+  height: auto;
+  animation: float 5s ease-in;
+}
+
+/* RIGHT SIDE */
+.login-form {
+  flex: 1;
+  max-width: 400px;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.login {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #da2020;
+      font-size: xx-large;
+    font-weight: bolder;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease-in-out;
+}
+
+input:focus {
+  border-color: #1976d2;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #da2020;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+button:hover {
+  background-color: #ff5252;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+  text-align: left;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px; /* Space for the eye icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.eye-icon {
+  font-size: 16px;
+  color: #555;
+}
+
+/* Animation */
+@keyframes float {
+  0% { transform: translate(-40%, -52%); }
+  50% { transform: translate(-50%, -58%); }
+  /* 100% { transform: translate(60%, -68%); -webkit-transform: translate(60%, -68%); -moz-transform: translate(60%, -68%); -ms-transform: translate(60%, -68%); -o-transform: translate(60%, -68%); }; */
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .login-image {
+    /* margin-bottom: 10px; */
+    max-width: 100%;
+    left: 40px;
+  }
+
+  .login-form {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .image-wrapper .robot {
+    max-width: 100%;
+    left: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-form {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  input, button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,41 @@
+<div class="login-container">
+  <!--left side-->
+  <div class="login-image">
+    <div class="image-wrapper">
+      <img src="assets/bg.svg" alt="background" class="blob" draggable="false" />
+      <img src="assets/image.png" alt="counter balance robot" class="robot" draggable="false" />
+    </div>
+  </div>
+
+  <!-- right side -->
+  <div class="login-form">
+    <h1 class="login font-bold text-xl align-middle">Login</h1>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" formControlName="username" />
+        <div class="error" *ngIf="submitted && f['username'].errors">
+          *Username is required
+        </div>
+      </div>
+
+      <div class="form-group password-group">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+          />
+            <i class="eye-icon toggle-password" [ngClass]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" (click)="togglePasswordVisibility()"></i>
+        </div>
+        <div class="error" *ngIf="submitted && f['password'].errors">
+          *Password is required
+        </div>
+      </div>
+
+      <!-- <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div> -->
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>

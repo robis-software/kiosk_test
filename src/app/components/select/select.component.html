@@ -1,0 +1,192 @@
+<div *ngIf="InputType=='nzselect'" class="flex flex-col w-36" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  nzPlaceHolder="Select"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName">
+
+  @for (item of Options; track $index){
+    <nz-option [nzLabel]="item[ItemName]" [nzValue]="item[Itemvalue]" [nzDisabled]="item[DisableBool]"></nz-option>
+  }
+
+  </nz-select>
+</div>
+
+<div *ngIf="InputType=='nzselect-small'" class="flex flex-col w-[7.4rem]" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  nzSize="small"
+  nzPlaceHolder="Select"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName">
+
+  @for (item of Options; track $index){
+    <nz-option [nzLabel]="item[ItemName]" [nzValue]="item[Itemvalue]" [nzDisabled]="item[DisableBool]"></nz-option>
+  }
+
+  </nz-select>
+</div>
+
+<div *ngIf="InputType=='bignzselect'" class="flex flex-col w-[230px]" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  nzPlaceHolder="Select"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName">
+
+  @for (item of Options; track $index){
+    <nz-option [nzLabel]="item[ItemName]" [nzValue]="item[Itemvalue]" [nzDisabled]="item[DisableBool]"></nz-option>
+  }
+
+  </nz-select>
+</div>
+
+<div *ngIf="InputType=='bignzselectsearch'" class="flex flex-col w-[230px]" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  nzShowSearch
+  nzPlaceHolder="Select"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName">
+
+  @for (item of Options; track $index){
+    <nz-option [nzLabel]="item[ItemName]" [nzValue]="item[Itemvalue]" [nzDisabled]="item[DisableBool]"></nz-option>
+  }
+
+  </nz-select>
+</div>
+
+
+<div *ngIf="InputType=='multiselect'" class="flex flex-col min-w-56 max-w-max" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  [nzPlaceHolder]="placeholder"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName"
+  [(ngModel)]="listOfSelectedValue"
+  [nzMaxMultipleCount]="MaxCountSelect"
+  nzAllowClear
+  nzMode="tags"
+  nzMode="multiple">
+
+  <nz-option 
+  *ngFor="let item of Options; let i = index"
+  [nzLabel]="item[ItemName]"
+  [nzValue]="item[Itemvalue]"
+  [nzDisabled]="item[DisableBool]"
+  >
+  </nz-option>
+
+  </nz-select>
+</div>
+
+<div *ngIf="InputType=='Groupmultiselect'" class="flex flex-col min-w-56 max-w-max" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  [nzPlaceHolder]="placeholder"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName"
+  [(ngModel)]="listOfSelectedValue"
+  [nzMaxMultipleCount]="MaxCountSelect"
+  nzAllowClear
+  nzMode="tags"
+  nzMode="multiple">
+
+  <nz-option-group *ngFor="let group of TreeNode" [nzLabel]="group.title">
+    <nz-option
+      *ngFor="let child of group.children"
+      [nzLabel]="child.title"
+      [nzValue]="child.value" 
+    />
+  </nz-option-group>
+  </nz-select>
+</div>
+
+<div *ngIf="InputType=='multiselectnocount'" class="flex flex-col min-w-56 max-w-max" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  [nzPlaceHolder]="placeholder"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName"
+  [(ngModel)]="listOfSelectedValue"
+  [nzMaxTagCount]="1"
+  [nzMaxTagPlaceholder]="src"
+  nzAllowClear
+  nzMode="tags"
+  nzMode="multiple">
+
+  <nz-option 
+  *ngFor="let item of Options; let i = index"
+  [nzLabel]="item[ItemName]"
+  [nzValue]="item[Itemvalue]"
+  [nzDisabled]="item[DisableBool]"
+  >
+  </nz-option>
+
+  </nz-select>
+</div>
+
+<div *ngIf="InputType=='multiselectMeters'" class="flex flex-col min-w-56 max-w-max" [formGroup]="formGroup">
+  <label>{{label}}</label>
+  <nz-select
+  [nzPlaceHolder]="placeholder"
+  [nzSuffixIcon]="icon"
+  (nzOpenChange)="Onfocus($event)"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName"
+  [(ngModel)]="listOfSelectedValue"
+  [nzMaxTagCount]="3"
+  [nzMaxTagPlaceholder]="tagPlaceHolder"
+  nzAllowClear
+  nzMode="tags"
+  nzMode="multiple">
+
+  <nz-option 
+  *ngFor="let item of Options; let i = index"
+  [nzLabel]="item[ItemName]"
+  [nzValue]="item[Itemvalue]"
+  [nzDisabled]="item[DisableBool]"
+  >
+  </nz-option>
+
+  </nz-select>
+</div>
+
+<ng-template #src let-selectedList>+ {{ selectedList.length }} more selected</ng-template>
+
+<ng-template #tagPlaceHolder let-selectedList>+ {{ selectedList.length }} more meter selected</ng-template>
+
+<div *ngIf="InputType=='GroupSelect'" class="flex flex-col min-w-52 max-w-max" [formGroup]="formGroup">
+  <nz-tree-select
+  [nzNodes]="TreeNode"
+  (ngModelChange)="OnChange($event)"
+  [formControlName]="controlName"
+  nzShowSearch
+  [nzPlaceHolder]="placeholder"
+  [nzShowIcon]="false"
+  [nzDefaultExpandAll]="true"
+  [nzVirtualHeight]="'250px'"
+></nz-tree-select>
+</div>
+
+<ng-template #icon>
+  @if(focus){
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="rgba(0, 0, 0, 0.25)" viewBox="0 0 256 256"><path d="M215.39,163.06A8,8,0,0,1,208,168H48a8,8,0,0,1-5.66-13.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,215.39,163.06Z"></path></svg>
+  }@else{
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="rgba(0, 0, 0, 0.25)" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,88H208a8,8,0,0,1,5.66,13.66Z"></path></svg>
+  }
+</ng-template>

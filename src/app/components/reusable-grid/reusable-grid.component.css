@@ -1,0 +1,45 @@
+
+.grid-container {
+  display: grid;
+  /* gap: 6px; */
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* font-weight: bold; */
+  border: 1px solid #ccc;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+/* Color Classes */
+.green {
+  background-color: green; /* Tailwind green-500 */
+  color: white;
+}
+
+.yellow {
+  background-color: #efb100; /* Tailwind yellow-400 */
+  color: black;
+}
+
+.pink {
+  background-color: #f9a8d4; /* Tailwind pink-300 */
+  color: black;
+}
+
+.blue {
+  background-color: #2196F3; /* Tailwind blue-500 */
+  color: white;
+}
+
+.disabled-opacity {
+  background-color: #f3f4f6; /* Tailwind gray-100 */
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+

@@ -1,0 +1,24 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "ng-zorro-antd/ng-zorro-antd.min.css";
+@import "primeicons/primeicons.css";
+
+* {
+  letter-spacing: 0.1px;
+  font-family: 'RenergyLex';
+}
+
+@font-face {
+  font-family: 'RenergyLex';
+  src: url('./assets/fonts/Lexend-VariableFont_wght.ttf') format('opentype');
+  font-weight: 350;
+  line-height: 1rem;
+}
+body, html {
+  font-family: 'Poppins', sans-serif;
+}
+  
+img{
+    user-drag: none; /* For WebKit browsers */
+    user-select: none; /* Prevent text selection */
+}

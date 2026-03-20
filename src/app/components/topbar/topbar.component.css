@@ -1,0 +1,56 @@
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.nav-link:hover {
+  color: #666;
+  transform: scale(1.1);
+}
+
+.nav-link:active {
+  color: #999;
+}
+
+.home-link {
+  border-bottom: 0px solid transparent;
+  transition: border-bottom 0.2s ease-in-out;
+}
+
+.home-link:hover {
+  border-bottom: 2px solid #da2020;
+}
+
+.home-link:active {
+  border-bottom: 2px solid #da2020;
+}
+
+.logs-link {
+  border-bottom: 0px solid transparent;
+  transition: border-bottom 0.2s ease-in-out;
+}
+
+.logs-link:hover {
+  border-bottom: 2px solid #da2020;
+}
+
+.logs-link:active {
+  border-bottom: 2px solid #da2020;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  background-color: #DA2127;
+  color: #fff;
+  font-weight: bold;
+  font-size: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
